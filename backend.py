@@ -27,6 +27,16 @@ app.add_middleware(
 print("Loading CyberGuard model and dataset...")
 xgb_mc = joblib.load("xgb_multiclass_model.joblib")
 le = joblib.load("label_encoder.joblib")
+import os
+import urllib.request
+
+PARQUET_PATH = "CyberGuard_cleaned.parquet"
+PARQUET_URL = os.environ.get("PARQUET_URL", "")
+
+if not os.path.exists(PARQUET_PATH) and PARQUET_URL:
+    print("Downloading full CyberGuard_cleaned.parquet from Hugging Face...")
+    urllib.request.urlretrieve(PARQUET_URL, PARQUET_PATH)
+    print("Download complete!")
 df_clean = pd.read_parquet("CyberGuard_cleaned.parquet")
 
 X = df_clean.drop(columns=["Label"])
