@@ -1,0 +1,193 @@
+/* Layer 4: Final typography refinements, dashboard grid layout, chart axis, and responsive overrides */
+body {
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+nav b {
+  font: 700 17px 'Space Grotesk', sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+nav b::before {
+  content: "";
+  width: 14px;
+  height: 16px;
+  background: var(--blue);
+  clip-path: polygon(50% 0, 100% 18%, 92% 72%, 50% 100%, 8% 72%, 0 18%);
+}
+
+nav a {
+  font-weight: 500;
+  font-size: 14px;
+  transition: color .2s, background .2s;
+}
+
+nav a:hover {
+  color: var(--ink);
+}
+
+button, .btn {
+  height: 44px;
+  min-height: 44px;
+  line-height: 1.2;
+  border-radius: 10px;
+  transition: border-color .2s, transform .2s;
+}
+
+button:active, .btn:active {
+  transform: translateY(1px);
+}
+
+h1 {
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+
+h2 {
+  letter-spacing: -.01em;
+}
+
+p {
+  line-height: 1.65;
+}
+
+section {
+  padding: 22px;
+  margin-bottom: 16px;
+  border-radius: 14px;
+}
+
+section h2 {
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mut);
+}
+
+td, th {
+  padding: 12px 14px 12px 0;
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+tbody tr:hover {
+  background: #ffffff08;
+}
+
+.story > p.mut {
+  font-size: 17px;
+  max-width: 48ch;
+}
+
+.kpi {
+  gap: 16px;
+  margin: 8px 0 16px;
+}
+
+.kpi section {
+  margin: 0;
+  padding: 16px 20px;
+}
+
+.kpi h1 {
+  margin-top: 4px;
+}
+
+.dash {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.dash section {
+  margin: 0;
+}
+
+.a-chart {
+  grid-column: span 4;
+}
+
+.a-ev {
+  grid-column: span 2;
+}
+
+.a-queue, .a-time {
+  grid-column: 1 / -1;
+}
+
+.a-radar, .a-sev {
+  grid-column: span 3;
+}
+
+.a-chart {
+  display: flex;
+  flex-direction: column;
+}
+
+.a-chart svg {
+  flex: 1;
+  min-height: 240px;
+}
+
+.axis {
+  display: flex;
+  justify-content: space-between;
+  font: 12px 'JetBrains Mono', monospace;
+  color: var(--mut);
+  margin-top: 8px;
+}
+
+@media (max-width: 1100px) {
+  .dash > section {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  section {
+    padding: 16px;
+  }
+
+  .a-chart svg {
+    min-height: 180px;
+    height: 180px;
+    flex: none;
+  }
+
+  .kpi {
+    gap: 10px;
+  }
+
+  main button[data-a] {
+    width: calc(50% - 8px);
+    margin: 0 8px 8px 0;
+    vertical-align: top;
+  }
+
+  nav {
+    gap: 16px;
+    padding: 0 14px;
+    scrollbar-width: none;
+  }
+
+  #hud #hs, #hud #hi {
+    display: none;
+  }
+
+  #hud button {
+    margin: 0;
+  }
+
+  main > .story:first-child {
+    padding-top: 18vh;
+  }
+}

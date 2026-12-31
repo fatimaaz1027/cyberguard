@@ -1,0 +1,215 @@
+/* Layer 2: Card panels, sidebar layout, hero, 3D stack, radar, donut, and disclosure widgets */
+:root {
+  --bg: #eef2f1;
+  --panel: #fff;
+  --ink: #0d1b1e;
+  --mut: #4d6166;
+  --line: #cfdad8;
+  --blue: #0b766b;
+  --amber: #9a5b00;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #05090f;
+    --panel: #0d1b1f;
+    --ink: #e8f3f1;
+    --mut: #93aaad;
+    --line: #1e353a;
+    --blue: #35e0c2;
+    --amber: #f0b14a;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #05090f;
+  --panel: #0d1b1f;
+  --ink: #e8f3f1;
+  --mut: #93aaad;
+  --line: #1e353a;
+  --blue: #35e0c2;
+  --amber: #f0b14a;
+}
+
+body {
+  background: var(--bg) radial-gradient(var(--line) 1px, transparent 1px) 0 0 / 22px 22px;
+}
+
+section {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 18px;
+  min-width: 0;
+}
+
+section h2::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--blue);
+  margin-right: 10px;
+}
+
+.cols {
+  gap: 18px;
+}
+
+.pri {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--panel);
+}
+
+nav {
+  background: var(--panel);
+}
+
+@media (min-width: 900px) {
+  body.in nav {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 210px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 22px 14px;
+    border-right: 1px solid var(--line);
+    overflow: auto;
+  }
+
+  body.in nav b {
+    margin: 0 8px 20px;
+  }
+
+  body.in nav a {
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 6px;
+  }
+
+  body.in nav a.on {
+    background: var(--bg);
+    box-shadow: inset 3px 0 var(--blue);
+  }
+
+  body.in main {
+    margin-left: 210px;
+    max-width: 1300px;
+  }
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 24px;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 5vw, 62px);
+}
+
+#three {
+  height: 460px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: radial-gradient(circle, #12343a, #05090f 70%);
+  margin: 0;
+}
+
+.stack {
+  perspective: 900px;
+  padding: 30px 0;
+}
+
+.layer {
+  transform: rotateX(52deg) rotateZ(-28deg);
+  width: min(78%, 420px);
+  margin: -18px auto;
+  padding: 22px;
+  border: 1px solid var(--blue);
+  background: var(--panel);
+  box-shadow: -10px 14px 0 var(--line);
+  transition: translate .25s;
+}
+
+.layer:hover {
+  translate: 0 -14px;
+}
+
+.radar {
+  width: 200px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  margin: auto;
+  border-radius: 50%;
+  border: 1px solid var(--blue);
+  position: relative;
+  background: repeating-radial-gradient(circle, transparent 0 32px, var(--line) 33px 34px);
+}
+
+.radar i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(transparent 280deg, #35e0c266);
+  animation: spin 3s linear infinite;
+}
+
+.radar b {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radar i {
+    animation: none;
+  }
+
+  .layer {
+    transition: none;
+  }
+}
+
+.donut {
+  width: 150px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin: 0 auto 14px;
+  display: grid;
+  place-items: center;
+}
+
+.donut span {
+  width: 100px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--panel);
+  display: grid;
+  place-items: center;
+  font: 700 26px 'Space Grotesk';
+}
+
+details {
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}

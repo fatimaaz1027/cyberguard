@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Cyber Guard: explainable intrusion detection</title>
+  <meta name="claude:search" content="A working prototype of Cyber Guard, an explainable network intrusion detection system. It has a 3D attack simulation, traffic replay dashboard, alerts, model and dataset pages, and attack training.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <div id="world" aria-hidden="true"></div>
+  <div id="hud" aria-live="polite">
+    <div class="mono" id="hs">Network: normal</div>
+    <div class="mut" id="hi">See the 3D network turn red.</div>
+    <button data-hud>Show a demo attack</button>
+  </div>
+  <nav id="nav"></nav>
+  <main id="app"></main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/helpers.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/scene3d.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/events.js"></script>
+</body>
+</html>

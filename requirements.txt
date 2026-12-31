@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+xgboost
+scikit-learn
+shap
+joblib
+pandas
+pyarrow
+numpy
