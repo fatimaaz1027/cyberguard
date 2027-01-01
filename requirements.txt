@@ -1,9 +1,11 @@
 fastapi
 uvicorn
-xgboost
-scikit-learn
-shap
 joblib
 pandas
-pyarrow
 numpy
+scikit-learn
+xgboost
+lightgbm
+shap
+pyarrow
+pydantic
