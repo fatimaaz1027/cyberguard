@@ -1,4 +1,4 @@
-const DEFAULT_API_URL = "https://bcd790c97c8089.app.lhr.life";
+const DEFAULT_API_URL = "https://cyberguard-xxxx.onrender.com";
 const storageGet = (k, fallback) => {
   try { return localStorage.getItem(k) ?? fallback; } catch (e) { return fallback; }
 };
