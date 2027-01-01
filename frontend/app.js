@@ -1,9 +1,9 @@
-const DEFAULT_API_URL = "http://127.0.0.1:8000";
-const storageGet = (k, fallback) => {
-  try { return localStorage.getItem(k) ?? fallback; } catch (e) { return fallback; }
-};
+const DEFAULT_API_URL = "const API_URL = "https://bcd790c97c8089.app.lhr.life";";
+  const storageGet = (k, fallback) => {
+    try { return localStorage.getItem(k) ?? fallback; } catch (e) { return fallback; }
+  };
 const storageSet = (k, v) => {
-  try { localStorage.setItem(k, v); } catch (e) {}
+  try { localStorage.setItem(k, v); } catch (e) { }
 };
 const loadVerdicts = () => {
   try { return JSON.parse(storageGet('cg_verdicts', '{}')) || {}; } catch (e) { return {}; }
@@ -136,11 +136,11 @@ const queue = () => {
     const rows = liveAlertsFiltered();
     return rows.length
       ? T('Flow|Prediction|True Label|Confidence|Severity|Status', rows.map(a => {
-          const isBenign = a.status === 'BENIGN';
-          const v = verdict[String(a.row_idx)] || (isBenign ? 'No action' : 'Open');
-          const sevLabel = a.severity === 'None' ? 'Normal' : a.severity;
-          return `<a href="#flow" data-flow-idx="${a.row_idx}">#${esc(a.row_idx)}</a>|${esc(a.predicted_class)}|${esc(a.true_label)}|${esc(a.confidence)}%|<b class="${isBenign ? '' : 'red'}">${esc(sevLabel)}</b>|${esc(v)}`;
-        }))
+        const isBenign = a.status === 'BENIGN';
+        const v = verdict[String(a.row_idx)] || (isBenign ? 'No action' : 'Open');
+        const sevLabel = a.severity === 'None' ? 'Normal' : a.severity;
+        return `<a href="#flow" data-flow-idx="${a.row_idx}">#${esc(a.row_idx)}</a>|${esc(a.predicted_class)}|${esc(a.true_label)}|${esc(a.confidence)}%|<b class="${isBenign ? '' : 'red'}">${esc(sevLabel)}</b>|${esc(v)}`;
+      }))
       : '<p class="mut">No alerts match the selected severity filter.</p>';
   }
   return seen().length
@@ -186,15 +186,15 @@ function live() {
   const hasLiveStats = !!datasetStats;
   const kpiItems = hasLiveStats
     ? [
-        ['Cleaned rows', fmtNum(datasetStats.cleaned_unique_rows)],
-        ['Features / Classes', `${datasetStats.features} / ${datasetStats.attack_classes}`],
-        ['Test flows', apiHealth && apiHealth.test_samples ? fmtNum(apiHealth.test_samples) : '504,160']
-      ]
+      ['Cleaned rows', fmtNum(datasetStats.cleaned_unique_rows)],
+      ['Features / Classes', `${datasetStats.features} / ${datasetStats.attack_classes}`],
+      ['Test flows', apiHealth && apiHealth.test_samples ? fmtNum(apiHealth.test_samples) : '504,160']
+    ]
     : [
-        ['Replay time', clock(t)],
-        ['Packets per second', Math.round(rate(t)).toLocaleString()],
-        ['Status', attack ? '<span class="red">Under attack</span>' : 'Normal']
-      ];
+      ['Replay time', clock(t)],
+      ['Packets per second', Math.round(rate(t)).toLocaleString()],
+      ['Status', attack ? '<span class="red">Under attack</span>' : 'Normal']
+    ];
 
   el.innerHTML = `<div class="cols kpi">${kpiItems.map(x => `<section><span class="mut">${x[0]}</span><h1>${x[1]}</h1></section>`).join('')}</div>`
     + S('Traffic, packets per second (0 to 50,000)', `<svg viewBox="0 0 900 230" preserveAspectRatio="none" role="img" aria-label="Traffic graph"><path d="M0 20H900M0 120H900M0 220H900" stroke="var(--line)"/><polyline points="${pts}" fill="none" stroke="var(${attack ? '--red' : '--blue'})" stroke-width="2.5"/></svg>`)
@@ -378,8 +378,8 @@ const V = {
     const classes = datasetSummary ? datasetSummary.attack_classes : 15;
     const distTable = datasetSummary && Array.isArray(datasetSummary.classes)
       ? S('Class Distribution (cleaned dataset)', T('Class|Rows|Share|Inspect', datasetSummary.classes.map(c =>
-          `${esc(c.label)}|${fmtNum(c.count)}|${c.percent.toFixed(3)}%|${c.example_row_idx !== null && c.example_row_idx !== undefined ? `<a href="#flow" data-flow-idx="${c.example_row_idx}">Analyze #${c.example_row_idx}</a>` : '—'}`
-        )))
+        `${esc(c.label)}|${fmtNum(c.count)}|${c.percent.toFixed(3)}%|${c.example_row_idx !== null && c.example_row_idx !== undefined ? `<a href="#flow" data-flow-idx="${c.example_row_idx}">Analyze #${c.example_row_idx}</a>` : '—'}`
+      )))
       : S('Class Distribution (cleaned dataset)', `<p class="mut">${apiOnline === false ? 'Start the backend API to load live class distribution counts.' : 'Loading live class distribution from /dataset-summary...'}</p>`);
     return H('Dataset', 'CICIDS2017 (cleaned), Canadian Institute for Cybersecurity')
       + S('Contents', `<p>Cleaned CICIDS2017 dataset: ${raw} raw rows → ${clean} unique cleaned rows, ${feats} features, and ${classes} attack classes, including flow duration, packets per second, SYN flag count, forward packet length and destination port.</p>`)
@@ -756,7 +756,7 @@ setInterval(() => {
       $('#hs').textContent = 'Network: ' + (attack ? 'under DDoS attack' : 'normal');
       R.render(sc, C);
     })();
-  } catch (e) {}
+  } catch (e) { }
 })();
 
 addEventListener('hashchange', () => render());
