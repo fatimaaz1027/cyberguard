@@ -1,7 +1,7 @@
-const DEFAULT_API_URL = "const API_URL = "https://bcd790c97c8089.app.lhr.life";";
-  const storageGet = (k, fallback) => {
-    try { return localStorage.getItem(k) ?? fallback; } catch (e) { return fallback; }
-  };
+const DEFAULT_API_URL = "https://bcd790c97c8089.app.lhr.life";
+const storageGet = (k, fallback) => {
+  try { return localStorage.getItem(k) ?? fallback; } catch (e) { return fallback; }
+};
 const storageSet = (k, v) => {
   try { localStorage.setItem(k, v); } catch (e) { }
 };
