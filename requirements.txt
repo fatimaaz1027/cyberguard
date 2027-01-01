@@ -1,11 +1,20 @@
-fastapi
-uvicorn
-joblib
-pandas
-numpy
-scikit-learn
-xgboost
-lightgbm
-shap
-pyarrow
-pydantic
+[project]
+name = "cyberguard-api"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "joblib",
+    "pandas",
+    "numpy",
+    "scikit-learn",
+    "xgboost",
+    "lightgbm",
+    "shap",
+    "pyarrow",
+    "pydantic",
+]
+
+[tool.vercel]
+entrypoint = "backend:app"
