@@ -37,14 +37,10 @@ if not os.path.exists(PARQUET_PATH) and PARQUET_URL:
     print("Downloading full CyberGuard_cleaned.parquet from Hugging Face...")
     urllib.request.urlretrieve(PARQUET_URL, PARQUET_PATH)
     print("Download complete!")
-df_clean = pd.read_parquet("CyberGuard_sample.parquet")
+df_clean = pd.read_parquet("CyberGuard_test_sample.parquet")
 
-X = df_clean.drop(columns=["Label"])
-y_multi = le.transform(df_clean["Label"])
-
-_, X_test_mc, _, y_test_mc = train_test_split(
-    X, y_multi, test_size=0.2, random_state=42, stratify=y_multi
-)
+X_test_mc = df_clean.drop(columns=["Label"])
+y_test_mc = le.transform(df_clean["Label"])
 
 explainer = shap.TreeExplainer(xgb_mc)
 
