@@ -37,7 +37,7 @@ if not os.path.exists(PARQUET_PATH) and PARQUET_URL:
     print("Downloading full CyberGuard_cleaned.parquet from Hugging Face...")
     urllib.request.urlretrieve(PARQUET_URL, PARQUET_PATH)
     print("Download complete!")
-df_clean = pd.read_parquet("CyberGuard_cleaned.parquet")
+df_clean = pd.read_parquet("CyberGuard_sample.parquet")
 
 X = df_clean.drop(columns=["Label"])
 y_multi = le.transform(df_clean["Label"])
