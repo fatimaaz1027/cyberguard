@@ -188,7 +188,7 @@ function live() {
     ? [
       ['Cleaned rows', fmtNum(datasetStats.cleaned_unique_rows)],
       ['Features / Classes', `${datasetStats.features} / ${datasetStats.attack_classes}`],
-      ['Test flows', apiHealth && apiHealth.test_samples ? fmtNum(apiHealth.test_samples) : '504,160']
+      ['Test flows', apiHealth && apiHealth.test_samples ? fmtNum(apiHealth.test_samples) : '6,000']
     ]
     : [
       ['Replay time', clock(t)],
@@ -335,7 +335,7 @@ const V = {
       + S('Why it was flagged', lp ? renderShapBars(lp) : (!isBenign ? (a[1] == '4821' ? why() : '<p class="mut">Run Live Flow Analysis below to inspect SHAP feature impacts.</p>') : '<p>All features are close to normal.</p>'))
       + S('Triage', `<ol class="check"><li>Check the traffic graph</li><li>Confirm whether the source is trusted</li><li>Block or rate-limit at the firewall</li><li>Record the outcome</li></ol><button class="pri" data-v="Confirmed" data-vkey="${esc(verdictKey)}">Confirm attack</button><button data-v="False alarm" data-vkey="${esc(verdictKey)}">False alarm</button><p class="mut">Status: ${esc(savedStatus)}</p>`)
       + '</div>'
-      + S('Live Flow Analysis', `<div class="cols"><label>Test Traffic Sample Index (0 to 504159)<input id="live-idx" type="number" min="0" max="504159" value="${esc(liveIdx)}" inputmode="numeric"></label><div style="display:flex;align-items:flex-end;margin-bottom:14px"><button class="pri" type="button" id="analyze-btn" style="margin:0">Analyze Live Flow</button></div></div><div id="live-result" aria-live="polite">${lp ? renderLivePredictionHtml(lp) : ''}</div>`);
+      + S('Live Flow Analysis', `<div class="cols"><label>Test Traffic Sample Index (0 to 5999)<input id="live-idx" type="number" min="0" max="5999" value="${esc(liveIdx)}" inputmode="numeric"></label><div style="display:flex;align-items:flex-end;margin-bottom:14px"><button class="pri" type="button" id="analyze-btn" style="margin:0">Analyze Live Flow</button></div></div><div id="live-result" aria-live="polite">${lp ? renderLivePredictionHtml(lp) : ''}</div>`);
   },
 
   models: () => {
@@ -494,8 +494,8 @@ const analyzeLive = async (overrideIdx) => {
   const input = $('#live-idx'), out = $('#live-result');
   const raw = overrideIdx !== undefined ? String(overrideIdx) : (input ? input.value.trim() : String(liveIdx));
   const idx = Number(raw);
-  if (raw === '' || !Number.isInteger(idx) || idx < 0 || idx > 504159) {
-    if (out) out.innerHTML = '<p class="red">Please enter a valid integer between 0 and 504159.</p>';
+  if (raw === '' || !Number.isInteger(idx) || idx < 0 || idx > 5999) {
+    if (out) out.innerHTML = '<p class="red">Please enter a valid integer between 0 and 5999.</p>';
     return;
   }
   liveIdx = idx;
